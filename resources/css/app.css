@@ -1,0 +1,222 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Color roles. Neutrals carry the page; the single accent is reserved for links and focus. */
+:root {
+    --bg: #f5f5f7;
+    --ink: #1d1d1f;
+    --ink-2: #4a4a50;
+    --ink-3: #86868b;
+    --line: rgb(0 0 0 / 0.08);
+    --accent: #0066cc;
+
+    --glass-fill: rgb(255 255 255 / 0.56);
+    --glass-edge: rgb(255 255 255 / 0.75);
+    --glass-rim: rgb(0 0 0 / 0.06);
+    --glass-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 40px -12px rgb(0 0 0 / 0.14);
+
+    --field-a: #c7d7fe;
+    --field-b: #fde2cf;
+
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0a0a0c;
+        --ink: #f5f5f7;
+        --ink-2: #b4b4bb;
+        --ink-3: #7c7c84;
+        --line: rgb(255 255 255 / 0.08);
+        --accent: #4aa3ff;
+
+        --glass-fill: rgb(30 30 34 / 0.5);
+        --glass-edge: rgb(255 255 255 / 0.12);
+        --glass-rim: rgb(255 255 255 / 0.06);
+        --glass-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 16px 48px -16px rgb(0 0 0 / 0.6);
+
+        --field-a: #1e3a8a;
+        --field-b: #5b2a1a;
+    }
+}
+
+@layer base {
+    html {
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
+}
+
+/* Ambient light behind the glass: two slow, heavily blurred color fields. */
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ambient::before,
+.ambient::after {
+    content: '';
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.7;
+    animation: drift 28s var(--ease-out-soft) infinite alternate;
+}
+
+.ambient::before {
+    background: var(--field-a);
+    top: -25vmax;
+    left: -15vmax;
+}
+
+.ambient::after {
+    background: var(--field-b);
+    bottom: -30vmax;
+    right: -20vmax;
+    animation-delay: -14s;
+}
+
+@keyframes drift {
+    to {
+        transform: translate3d(8vmax, 6vmax, 0) scale(1.08);
+    }
+}
+
+/* Glass material: translucent fill, backdrop blur, a bright top edge and a soft rim. */
+.glass {
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        0 0 0 1px var(--glass-rim),
+        var(--glass-shadow);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass {
+        background: var(--bg);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* Scroll reveal, opt-in via [data-reveal]; JS adds .is-visible. */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 700ms var(--ease-out-soft),
+        transform 700ms var(--ease-out-soft);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ambient::before,
+    .ambient::after {
+        animation: none;
+    }
+
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Long-form project descriptions rendered from Markdown. */
+.prose-body {
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+}
+
+.prose-body > * + * {
+    margin-top: 1em;
+}
+
+.prose-body h2,
+.prose-body h3 {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    margin-top: 2em;
+}
+
+.prose-body h2 {
+    font-size: 1.5rem;
+}
+
+.prose-body h3 {
+    font-size: 1.2rem;
+}
+
+.prose-body ul {
+    list-style: disc;
+    padding-left: 1.25em;
+}
+
+.prose-body ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+}
+
+.prose-body li + li {
+    margin-top: 0.4em;
+}
+
+.prose-body strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.prose-body a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.prose-body code {
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+    background: var(--line);
+}
