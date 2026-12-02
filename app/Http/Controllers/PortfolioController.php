@@ -17,7 +17,7 @@ class PortfolioController extends Controller
 
     public function show(Project $project): View
     {
-        abort_unless($project->is_published || auth()->check(), 404);
+        abort_unless($project->is_published, 404);
 
         return view('projects.show', [
             'profile' => config('portfolio'),

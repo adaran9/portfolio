@@ -9,6 +9,7 @@
     <meta name="description" content="{{ $description ?? $profile['intro'] }}">
     <meta property="og:title" content="{{ $title ?? $profile['name'] }}">
     <meta property="og:description" content="{{ $description ?? $profile['intro'] }}">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -35,7 +36,7 @@
     <footer class="mx-auto max-w-5xl px-5 pt-8 pb-12 text-sm text-[var(--ink-3)] sm:px-8">
         <div class="flex flex-col justify-between gap-2 border-t border-[var(--line)] pt-6 sm:flex-row">
             <p>© {{ date('Y') }} {{ $profile['name'] }}</p>
-            <p>{{ $profile['location'] }}</p>
+            <p>{{ $profile['location'] }} · <a href="{{ route('privacy') }}" class="hover:text-[var(--ink)]">Privacy</a></p>
         </div>
     </footer>
 </body>

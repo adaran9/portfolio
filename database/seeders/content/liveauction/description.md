@@ -62,3 +62,7 @@ Also: English and Romanian with instant switching, light and dark theme, VIN dec
 - **Keeping the reserve secret during negotiation.** Offer limits are calculated so the buyer is never sent the reserve value.
 - **Responsive and zoom-safe layout.** Overflow issues were found by measuring every page at 320–2880 px wide and fixed at the root cause, so no element pushes the page sideways.
 
+
+## Image credits
+
+Car photos visible in the screenshots come from Wikimedia Commons and are used under their Creative Commons licenses. Each photo is credited with its author and license inside the app.

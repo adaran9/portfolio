@@ -96,8 +96,7 @@
     </form>
 
     @if ($project->exists)
-        <form method="POST" action="{{ route('admin.projects.destroy', $project) }}" class="mt-6 text-right"
-              onsubmit="return confirm('Ștergi definitiv proiectul și pozele lui?')">
+        <form method="POST" action="{{ route('admin.projects.destroy', $project) }}" class="mt-6 text-right" data-confirm="Ștergi definitiv proiectul și pozele lui?">
             @csrf @method('DELETE')
             <button class="text-sm text-red-600">Șterge proiectul</button>
         </form>

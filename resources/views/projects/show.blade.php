@@ -16,13 +16,24 @@
         </header>
 
         @if ($project->imageUrls())
-            <div class="mt-14 grid gap-3 sm:grid-cols-2" data-reveal>
-                @foreach ($project->imageUrls() as $index => $url)
-                    <a href="{{ $url }}" data-lightbox class="glass block overflow-hidden rounded-[22px] p-1.5 {{ $index === 0 ? 'sm:col-span-2' : '' }}">
-                        <img src="{{ $url }}" alt="{{ $project->title }} screenshot {{ $index + 1 }}" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" class="w-full rounded-[16px] {{ $index === 0 ? '' : 'aspect-[16/10] object-cover object-top' }}">
-                    </a>
-                @endforeach
-            </div>
+            @php($images = $project->imageUrls())
+            <a href="{{ $images[0] }}" data-lightbox class="glass mt-14 block overflow-hidden rounded-[28px] p-2" data-reveal>
+                <img src="{{ $images[0] }}" alt="{{ $project->title }} screenshot 1" class="w-full rounded-[20px]">
+            </a>
+
+            @if (count($images) > 1)
+                <x-carousel label="{{ $project->title }} screenshots" :sm="2" :lg="3" class="mt-12" data-reveal>
+                    <x-slot:heading>
+                        <h2 class="text-2xl font-semibold tracking-tight">Screenshots</h2>
+                        <p class="mt-1 text-sm text-[var(--ink-3)]">{{ count($images) }} images · click to enlarge</p>
+                    </x-slot:heading>
+                    @foreach (array_slice($images, 1, null, true) as $index => $url)
+                        <a href="{{ $url }}" data-lightbox class="glass block overflow-hidden rounded-[22px] p-1.5 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1">
+                            <img src="{{ $url }}" alt="{{ $project->title }} screenshot {{ $index + 1 }}" loading="lazy" class="aspect-[16/10] w-full rounded-[16px] object-cover object-left-top">
+                        </a>
+                    @endforeach
+                </x-carousel>
+            @endif
         @endif
 
         <div class="mt-16 grid gap-10 lg:grid-cols-[1fr_16rem]">
@@ -42,7 +53,15 @@
         </div>
     </article>
 
-    <dialog id="lightbox" class="m-auto max-h-[92dvh] max-w-[94vw] bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm">
-        <img src="" alt="" class="max-h-[92dvh] max-w-[94vw] rounded-2xl">
+    <dialog id="lightbox" aria-label="Screenshot viewer" class="m-auto max-h-dvh max-w-[100vw] bg-transparent p-0 backdrop:bg-black/85 backdrop:backdrop-blur-sm">
+        <div class="flex items-center gap-3 p-3">
+            <button type="button" data-lightbox-prev aria-label="Previous screenshot" class="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-md transition-transform active:scale-[0.94]">
+                <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+            </button>
+            <img src="" alt="" class="max-h-[88dvh] min-w-0 max-w-[calc(100vw-8rem)] rounded-2xl">
+            <button type="button" data-lightbox-next aria-label="Next screenshot" class="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-md transition-transform active:scale-[0.94]">
+                <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+            </button>
+        </div>
     </dialog>
 </x-layout>

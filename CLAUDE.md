@@ -155,7 +155,7 @@ Vlad Surubaru's personal portfolio. Laravel 13, Blade, Tailwind 4, SQLite. No JS
 - Profile text (hero, stats, experience, skills, education, contact): `config/portfolio.php`. Edit content there, not in the views.
 - Projects: the `projects` table, managed at `/admin`. Images go on the `public` disk under `projects/`. The first image in `images` is the cover. The description is Markdown, rendered with `Str::markdown` and `html_input: strip`.
 - Starter projects: `database/seeders/content/{slug}/` (description.md plus WebP screenshots). The admin account comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env` via `php artisan db:seed`.
-- Views: `components/layout.blade.php` (public), `components/admin.blade.php` (admin), `home`, `projects/show`, `admin/*`.
+- Views: `components/layout.blade.php` (public), `components/admin.blade.php` (admin), `components/carousel.blade.php` (scroll-snap carousel with prev/next, `:sm`/`:lg` = items per view; use it for any list that can grow), `home`, `projects/show`, `admin/*`.
 - Design tokens: `resources/css/app.css` (color roles in CSS variables, `.glass`, `.ambient`, `.prose-body`).
 
 ## Design rules (Apple-like glass, minimal)
