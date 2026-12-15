@@ -14,7 +14,7 @@ return [
     'email' => 'vlad.surubaru@yahoo.com',
     'linkedin' => 'https://www.linkedin.com/in/vlad-constantin-surubaru',
     'github' => 'https://github.com/adaran9',
-    'cv' => '/cv.pdf',
+    'cv' => '/vlad_surubaru_cv.pdf',
     'privacy_updated' => '2 December 2026',
 
     'stats' => [

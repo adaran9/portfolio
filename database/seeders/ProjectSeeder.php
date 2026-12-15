@@ -31,6 +31,14 @@ class ProjectSeeder extends Seeder
                 'github_url' => null,
                 'sort_order' => 2,
             ],
+            [
+                'slug' => 'food-delivery',
+                'title' => 'Food Delivery',
+                'summary' => 'A food ordering platform where approved restaurants manage menus and coupons, customers pay by card or cash on delivery, and admins run orders, roles and sales reports.',
+                'stack' => 'Laravel 11, PHP 8.2, MySQL, Blade, Bootstrap, Stripe, spatie/laravel-permission, dompdf',
+                'github_url' => 'https://github.com/adaran9/FoodDelivery',
+                'sort_order' => 3,
+            ],
         ];
 
         foreach ($projects as $data) {
